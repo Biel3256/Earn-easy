@@ -21,6 +21,11 @@ export const AppFooter: React.FC = React.memo(() => {
           </p>
         </div>
 
+        <nav aria-label="Informações legais" className="flex flex-wrap gap-x-4 gap-y-2 text-xs text-slate-600 dark:text-zinc-300">
+          <a href="/sobre.html" className="underline hover:text-emerald-600">Sobre</a>
+          <a href="/privacidade.html" className="underline hover:text-emerald-600">Privacidade</a>
+          <a href="/termos.html" className="underline hover:text-emerald-600">Termos de Uso</a>
+        </nav>
         <div className="flex flex-wrap items-center gap-2.5 shrink-0">
           <div className="inline-flex items-center gap-2 px-3 py-2 rounded-2xl border border-emerald-200 dark:border-lime-500/30 bg-emerald-50/80 dark:bg-lime-500/10 text-emerald-800 dark:text-lime-300">
             <ShieldCheck className="w-4 h-4 shrink-0 text-emerald-600 dark:text-lime-400" />
