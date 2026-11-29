@@ -61,9 +61,6 @@ const DrawGuessSoloGame = lazy(() =>
 const GuessNumberSoloGame = lazy(() =>
   import('./games/GuessNumberSoloGame').then((m) => ({ default: m.GuessNumberSoloGame }))
 );
-const HighLowCardsGame = lazy(() =>
-  import('./games/HighLowCardsGame').then((m) => ({ default: m.HighLowCardsGame }))
-);
 const MathSprintGame = lazy(() =>
   import('./games/MathSprintGame').then((m) => ({ default: m.MathSprintGame }))
 );
@@ -151,14 +148,6 @@ const GAME_CATALOG: GameCatalogItem[] = [
     rewardRange: 'Até 380 pts',
     avgTime: '1 min',
     groups: ['cartas', 'raciocinio'],
-  },
-  {
-    id: 'high_low_cards',
-    title: GAME_LABELS.high_low_cards,
-    subtitle: 'Adivinhe se a próxima carta será maior ou menor em 8 rodadas.',
-    rewardRange: 'Até 380 pts',
-    avgTime: '1 min',
-    groups: ['cartas', 'estrategia'],
   },
   {
     id: 'math_sprint',
@@ -325,7 +314,6 @@ export const GamesHub: React.FC<GamesHubProps> = React.memo(({
       math_sprint: 1,
       memory_match: 1,
       quick_reflex: 1,
-      high_low_cards: 1,
       block_britz: 1,
       domino_solo: 1,
       stop_solo: 1,
@@ -487,12 +475,6 @@ export const GamesHub: React.FC<GamesHubProps> = React.memo(({
           {activeGame === 'quick_reflex' && (
             <QuickReflexGame
               onComplete={(s, d, m) => handleGameComplete('quick_reflex', s, d, m)}
-              onExit={() => setActiveGame(null)}
-            />
-          )}
-          {activeGame === 'high_low_cards' && (
-            <HighLowCardsGame
-              onComplete={(s, d, m) => handleGameComplete('high_low_cards', s, d, m)}
               onExit={() => setActiveGame(null)}
             />
           )}
