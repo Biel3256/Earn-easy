@@ -3509,7 +3509,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = React.memo(({ initialTab = 
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 dark:border-zinc-800 pb-4">
                 <div>
                   <h3 className="text-base font-bold text-slate-900 dark:text-white">
-                    Configuração do Google AdSense & Anúncios Premiados
+                    Configuração do Google AdSense — Banners
                   </h3>
                   <p className="text-xs text-slate-500 dark:text-zinc-400">
                     Salvo no Firestore em tempo real — não precisa editar código nem arquivo .env.
