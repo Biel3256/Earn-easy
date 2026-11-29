@@ -887,10 +887,10 @@ export const AdminPanel: React.FC<AdminPanelProps> = React.memo(({ initialTab = 
         rankingSlotId: adsRankingSlot,
         dashboardSlotId: adsDashboardSlot,
         invitesSlotId: adsInvitesSlot,
-        rewardedProvider: adsRewardedProvider,
-        rewardedAdUnitPath: adsRewardedPath,
-        rewardedPointsPerWatch: Number(adsRewardedPts) || 30,
-        rewardedDailyLimit: Number(adsRewardedLimit) || 8,
+        rewardedProvider: 'none',
+        rewardedAdUnitPath: '',
+        rewardedPointsPerWatch: 0,
+        rewardedDailyLimit: 0,
       });
       setActionMsg(
         adsEnabled
@@ -3499,16 +3499,11 @@ export const AdminPanel: React.FC<AdminPanelProps> = React.memo(({ initialTab = 
 
             <div className="bg-amber-50 dark:bg-amber-950/25 border border-amber-200 dark:border-amber-800/70 rounded-2xl p-4 sm:p-5 text-xs space-y-2 text-amber-900 dark:text-amber-200">
               <div className="font-extrabold text-sm">
-                Como fazer os anúncios aparecerem e ganhar dinheiro de verdade:
+                Configuração segura de publicidade:
               </div>
-              <ol className="list-decimal pl-4 space-y-1 leading-relaxed">
-                <li>
-                  <strong>Banners no site (Google AdSense):</strong> Acesse sua conta no <em>Google AdSense</em>, crie um bloco de <strong>Anúncio de Display</strong> e cole abaixo seu <strong>ID do Publicador</strong> (<code>ca-pub-...</code>) e o <strong>ID do Bloco Padrão</strong>. Assim que salvar, todos os visitantes que aceitarem os cookies verão os anúncios nas abas <em>Início</em>, <em>Ranking</em>, <em>Convites</em> e <em>Resumo</em>.
-                </li>
-                <li>
-                  <strong>Usuários assistindo anúncios por pontos:</strong> Pelas regras do Google, banners normais do AdSense não podem pagar pontos por clique/visualização. Para exibir o botão <strong>&ldquo;Assistir Anúncio Premiado&rdquo;</strong> no site, ative abaixo uma unidade real do <strong>Google Ad Manager (GPT Rewarded)</strong> ou <strong>AdSense H5 Games</strong> caso sua conta já tenha aprovação.
-                </li>
-              </ol>
+              <p className="leading-relaxed">
+                Configure somente os blocos de anúncios de Display do Google AdSense. Os anúncios premiados estão bloqueados no código porque os pontos da plataforma podem ser convertidos em dinheiro e sacados via Pix. Não ofereça pontos, dinheiro ou vantagens conversíveis em dinheiro por visualizações ou cliques. O recurso só poderá ser reavaliado se a recompensa for alterada para um benefício não monetário e intransferível e após nova análise das políticas do provedor.
+              </p>
             </div>
 
             <form
@@ -3622,77 +3617,13 @@ export const AdminPanel: React.FC<AdminPanelProps> = React.memo(({ initialTab = 
                 </div>
               </div>
 
-              <div className="space-y-4 pt-3 border-t border-slate-100 dark:border-zinc-800">
-                <div>
-                  <h4 className="text-sm font-bold text-slate-900 dark:text-white">
-                    Anúncios Premiados (&ldquo;Assistir e Ganhar Pontos&rdquo;)
-                  </h4>
-                  <p className="text-xs text-slate-500 dark:text-zinc-400">
-                    Credita pontos automaticamente na conta do jogador somente após assistir ao anúncio real até o final.
-                  </p>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                  <div className="space-y-1.5">
-                    <label className="block text-xs font-semibold text-slate-700 dark:text-zinc-300">
-                      Provedor de Anúncio Premiado
-                    </label>
-                    <select
-                      value={adsRewardedProvider}
-                      onChange={(e) =>
-                        setAdsRewardedProvider(e.target.value as AdSenseSettings['rewardedProvider'])
-                      }
-                      className="w-full min-h-[42px] px-3 py-2 text-sm bg-slate-50 dark:bg-[#090d12] border border-slate-200 dark:border-zinc-800 text-slate-900 dark:text-zinc-100 rounded-xl"
-                    >
-                      <option value="none">Desativado (Apenas banners)</option>
-                      <option value="gam_gpt">Google Ad Manager (GPT Rewarded)</option>
-                      <option value="adsense_h5">Google AdSense H5 Games (adBreak)</option>
-                    </select>
-                  </div>
-
-                  <div className="space-y-1.5">
-                    <label className="block text-xs font-semibold text-slate-700 dark:text-zinc-300">
-                      Pontos por anúncio assistido (10–200)
-                    </label>
-                    <input
-                      type="number"
-                      min={10}
-                      max={200}
-                      value={adsRewardedPts}
-                      onChange={(e) => setAdsRewardedPts(e.target.value)}
-                      className="w-full min-h-[42px] px-3 py-2 text-sm font-mono bg-slate-50 dark:bg-[#090d12] border border-slate-200 dark:border-zinc-800 text-slate-900 dark:text-zinc-100 rounded-xl"
-                    />
-                  </div>
-
-                  <div className="space-y-1.5">
-                    <label className="block text-xs font-semibold text-slate-700 dark:text-zinc-300">
-                      Limite diário por usuário (1–20)
-                    </label>
-                    <input
-                      type="number"
-                      min={1}
-                      max={20}
-                      value={adsRewardedLimit}
-                      onChange={(e) => setAdsRewardedLimit(e.target.value)}
-                      className="w-full min-h-[42px] px-3 py-2 text-sm font-mono bg-slate-50 dark:bg-[#090d12] border border-slate-200 dark:border-zinc-800 text-slate-900 dark:text-zinc-100 rounded-xl"
-                    />
-                  </div>
-                </div>
-
-                {adsRewardedProvider === 'gam_gpt' && (
-                  <div className="space-y-1.5">
-                    <label className="block text-xs font-semibold text-slate-700 dark:text-zinc-300">
-                      Caminho da Unidade Premiada do Google Ad Manager (Ad Unit Path)
-                    </label>
-                    <input
-                      type="text"
-                      value={adsRewardedPath}
-                      onChange={(e) => setAdsRewardedPath(e.target.value)}
-                      placeholder="/12345678/earneasy_rewarded"
-                      className="w-full min-h-[42px] px-3 py-2 text-sm font-mono bg-slate-50 dark:bg-[#090d12] border border-slate-200 dark:border-zinc-800 text-slate-900 dark:text-zinc-100 rounded-xl"
-                    />
-                  </div>
-                )}
+              <div className="rounded-2xl border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-[#090d12] p-4 space-y-1.5">
+                <h4 className="text-sm font-bold text-slate-900 dark:text-white">
+                  Anúncios premiados
+                </h4>
+                <p className="text-xs leading-relaxed text-slate-600 dark:text-zinc-400">
+                  <strong>Desativados por segurança.</strong> O sistema não concede pontos por assistir anúncios enquanto os pontos puderem ser convertidos em dinheiro ou retirados via Pix. Esta opção não pode ser ativada pelo painel.
+                </p>
               </div>
 
               <div className="flex items-center justify-end gap-3 pt-2 border-t border-slate-100 dark:border-zinc-800">
