@@ -333,7 +333,7 @@ function MainShell() {
       groupLabel: 'Principal',
       items: [
         { key: 'home', id: 'games', label: 'Início', Icon: Home },
-        { key: 'catalog', id: 'games', label: 'Jogos (16)', Icon: Gamepad2, onClickOverride: handleGoToCatalog },
+        { key: 'catalog', id: 'games', label: 'Jogos (15)', Icon: Gamepad2, onClickOverride: handleGoToCatalog },
         { key: 'play_friends', id: 'play_friends', label: 'Jogar com Amigos', Icon: Swords },
         { key: 'ranking', id: 'ranking', label: 'Ranking', Icon: Trophy },
       ],
