@@ -171,7 +171,7 @@ export const AuthGateScreen: React.FC<AuthGateScreenProps> = ({
         </div>
       </header>
 
-      <main className="relative z-10 flex-1 flex items-center justify-center px-4 sm:px-6 py-10">
+      <main className="relative z-10 flex-1 w-full flex flex-col items-center justify-center gap-8 px-4 sm:px-6 py-8 sm:py-10">
         {!authReady ? (
           <div className="bg-white dark:bg-zinc-900 border border-slate-200/90 dark:border-zinc-800 rounded-3xl shadow-sm shadow-slate-900/5 p-10 text-center max-w-md w-full space-y-3">
             <div className="text-base font-display font-bold text-slate-900 dark:text-zinc-50">
@@ -509,7 +509,7 @@ export const AuthGateScreen: React.FC<AuthGateScreenProps> = ({
             </div>
           </div>
         )}
-        <nav aria-label="Informações legais" className="relative z-10 pb-6 px-4 flex flex-wrap justify-center gap-x-5 gap-y-2 text-xs text-slate-600 dark:text-zinc-300">
+        <nav aria-label="Informações legais" className="relative z-10 w-full mt-2 pb-2 px-4 flex flex-wrap justify-center items-center gap-x-5 gap-y-2 text-xs text-slate-600 dark:text-zinc-300">
           <a href="/sobre.html" className="underline hover:text-emerald-600">Sobre o Earn Easy</a>
           <a href="/privacidade.html" className="underline hover:text-emerald-600">Política de Privacidade</a>
           <a href="/termos.html" className="underline hover:text-emerald-600">Termos de Uso</a>
