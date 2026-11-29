@@ -739,51 +739,8 @@ class AdSenseService {
     return {
       completed: false,
       reason: 'unconfigured',
-      message: 'Anúncios premiados estão desativados. Pontos do Earn Easy podem ser convertidos em dinheiro via Pix.',
+      message: 'Anúncios premiados estão desativados enquanto os pontos puderem ser convertidos em dinheiro via Pix.',
     };
-
-    if (this.rewardedAdInFlight) {
-      return {
-        completed: false,
-        reason: 'busy',
-        message: 'Já existe um anúncio em exibição. Aguarde a conclusão.',
-      };
-    }
-
-    if (!this.hasConsent()) {
-      return {
-        completed: false,
-        reason: 'consent_required',
-        message: 'Aceite o consentimento de cookies para assistir a anúncios.',
-      };
-    }
-
-    const effective = this.getEffectiveSettings();
-    if (!this.isRewardedEnabled()) {
-      return {
-        completed: false,
-        reason: 'unconfigured',
-        message: 'Anúncios premiados ainda não estão configurados pelo administrador.',
-      };
-    }
-
-    this.rewardedAdInFlight = true;
-
-    try {
-      if (effective.rewardedProvider === 'gam_gpt') {
-        return await this.runGamGptRewarded(effective.rewardedAdUnitPath.trim());
-      }
-      if (effective.rewardedProvider === 'adsense_h5') {
-        return await this.runAdSenseH5Rewarded(context);
-      }
-      return {
-        completed: false,
-        reason: 'unconfigured',
-        message: 'Provedor de anúncio premiado inválido.',
-      };
-    } finally {
-      this.rewardedAdInFlight = false;
-    }
   }
 
   private async runGamGptRewarded(adUnitPath: string): Promise<RewardedAdPlayResult> {
@@ -1013,105 +970,14 @@ class AdSenseService {
     _cooldownMs = this.defaultInterstitialCooldownMs
   ): boolean {
     return false;
-    if (!this.isEnabled()) return false;
-    if (!this.hasConsent()) return false;
-    if (!this.getClientId()) return false;
-    if (this.rewardedAdInFlight || this.interstitialInFlight) return false;
-    if (!this.isLayoutEligibleForAds(context, true)) return false;
-    return this.getInterstitialCooldownRemainingMs(cooldownMs) === 0;
   }
 
   public async tryShowH5NextInterstitial(
     _context: AdLayoutContext = {}
   ): Promise<InterstitialShowResult> {
     return 'blocked';
-    if (!this.hasConsent() || !this.isEnabled() || !this.getClientId()) {
-      return 'blocked';
-    }
-    if (!this.isLayoutEligibleForAds(context, true)) {
-      return 'blocked';
-    }
-    if (this.rewardedAdInFlight || this.interstitialInFlight) {
-      return 'blocked';
-    }
-
-    const loaded = await this.loadScript(context, true);
-    if (!loaded || !this.hasConsent()) {
-      return 'blocked';
-    }
-
-    const effective = this.getEffectiveSettings();
-    const shouldTryH5 =
-      effective.rewardedProvider === 'adsense_h5' || typeof window.adBreak === 'function';
-    if (!shouldTryH5) {
-      return 'fallback';
-    }
-
-    if (typeof window.adBreak !== 'function') {
-      window.adsbygoogle = window.adsbygoogle || [];
-      window.adBreak = function adBreakFallback(o: Record<string, unknown>) {
-        window.adsbygoogle!.push(o);
-      };
-      window.adConfig = function adConfigFallback(o: Record<string, unknown>) {
-        window.adsbygoogle!.push(o);
-      };
-    }
-
-    if (!this.h5Configured) {
-      window.adConfig?.({ preloadAdBreaks: 'on', sound: 'on' });
-      this.h5Configured = true;
-    }
-
-    this.interstitialInFlight = true;
-    return new Promise<InterstitialShowResult>((resolve) => {
-      let settled = false;
-      let adOpened = false;
-
-      const finish = (result: InterstitialShowResult) => {
-        if (settled) return;
-        settled = true;
-        window.clearTimeout(timer);
-        this.interstitialInFlight = false;
-        if (result === 'shown') {
-          this.markInterstitialShown();
-        }
-        resolve(result);
-      };
-
-      const timer = window.setTimeout(() => {
-        if (!adOpened) {
-          finish(this.hasConsent() ? 'fallback' : 'blocked');
-        }
-      }, 2200);
-
-      try {
-        window.adBreak?.({
-          type: 'next',
-          name: 'post_round_interstitial',
-          beforeAd: () => {
-            adOpened = true;
-            window.clearTimeout(timer);
-          },
-          afterAd: () => {
-            finish('shown');
-          },
-          adBreakDone: (placementInfo: { breakStatus?: string }) => {
-            if (!this.hasConsent()) {
-              finish('blocked');
-              return;
-            }
-            if (placementInfo?.breakStatus === 'viewed') {
-              finish('shown');
-              return;
-            }
-            finish('fallback');
-          },
-        });
-      } catch {
-        finish(this.hasConsent() ? 'fallback' : 'blocked');
-      }
-    });
   }
+
 }
 
 export const adsenseService = new AdSenseService();
