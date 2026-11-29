@@ -3457,11 +3457,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = React.memo(({ initialTab = 
                   {diag.hasRewardedConfig ? 'Ativo na Tela Inicial' : 'Desativado'}
                 </div>
                 <div className="text-[11px] text-slate-500 dark:text-zinc-500 mt-1">
-                  {diag.rewardedProvider === 'gam_gpt'
-                    ? 'Google Ad Manager (GPT)'
-                    : diag.rewardedProvider === 'adsense_h5'
-                      ? 'AdSense H5 Games'
-                      : 'Somente banners'}
+                  Recompensas desativadas; somente banners
                 </div>
               </div>
 
