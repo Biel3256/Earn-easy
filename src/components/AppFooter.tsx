@@ -22,6 +22,7 @@ export const AppFooter: React.FC = React.memo(() => {
         </div>
 
         <nav aria-label="Informações legais" className="flex flex-wrap gap-x-4 gap-y-2 text-xs text-slate-600 dark:text-zinc-300">
+          <a href="/jogos.html" className="underline hover:text-emerald-600">Jogos</a>
           <a href="/sobre.html" className="underline hover:text-emerald-600">Sobre</a>
           <a href="/privacidade.html" className="underline hover:text-emerald-600">Privacidade</a>
           <a href="/termos.html" className="underline hover:text-emerald-600">Termos de Uso</a>
