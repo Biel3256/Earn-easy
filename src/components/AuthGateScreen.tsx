@@ -487,22 +487,22 @@ export const AuthGateScreen: React.FC<AuthGateScreenProps> = ({
               </div>
 
               <div className="border-t border-slate-100 dark:border-zinc-800 pt-5 space-y-2.5 text-xs text-slate-500 dark:text-zinc-400">
-                <div className="flex items-center justify-between">
-                  <span>Taxa de conversão</span>
-                  <span className="font-mono font-semibold text-slate-800 dark:text-zinc-200 tabular-nums">
-                    1.000 pts = R$ 0,10
+                <div className="flex items-center justify-between gap-3">
+                  <span>Pontos e conversão</span>
+                  <span className="font-semibold text-slate-800 dark:text-zinc-200 text-right">
+                    Consulte as regras atuais na carteira
                   </span>
                 </div>
-                <div className="flex items-center justify-between">
-                  <span>1º saque mínimo Pix</span>
-                  <span className="font-mono font-semibold text-emerald-700 dark:text-emerald-400 tabular-nums">
-                    R$ 0,10
+                <div className="flex items-center justify-between gap-3">
+                  <span>Solicitações Pix</span>
+                  <span className="font-semibold text-emerald-700 dark:text-emerald-400 text-right">
+                    Sujeitas a limites e validação
                   </span>
                 </div>
-                <div className="flex items-center justify-between">
-                  <span>Moderação de usuário</span>
-                  <span className="font-semibold text-slate-800 dark:text-zinc-200">
-                    Respeito às regras da comunidade
+                <div className="flex items-center justify-between gap-3">
+                  <span>Comunidade</span>
+                  <span className="font-semibold text-slate-800 dark:text-zinc-200 text-right">
+                    Respeito às regras da plataforma
                   </span>
                 </div>
               </div>
