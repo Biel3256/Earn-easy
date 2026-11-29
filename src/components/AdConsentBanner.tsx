@@ -43,7 +43,7 @@ export const AdConsentBanner: React.FC<AdConsentBannerProps> = ({ onOpenSettings
               Consentimento de Cookies & Anúncios
             </h2>
             <p className="text-[11px] leading-relaxed text-slate-600 dark:text-zinc-400">
-              Os scripts e tags do Google AdSense só são carregados dinamicamente após você aceitar o consentimento nos cookies. Você pode escolher anúncios personalizados, não personalizados ou recusar.
+              As solicitações de anúncios ficam pausadas até você escolher suas preferências. Você pode aceitar anúncios personalizados, não personalizados ou recusar.
             </p>
           </div>
         </div>
