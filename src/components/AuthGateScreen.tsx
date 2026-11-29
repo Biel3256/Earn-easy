@@ -397,11 +397,11 @@ export const AuthGateScreen: React.FC<AuthGateScreenProps> = ({
             <div className="lg:col-span-7 bg-white dark:bg-zinc-900 border border-slate-200/90 dark:border-zinc-800 rounded-3xl shadow-sm shadow-slate-900/5 overflow-hidden flex flex-col justify-between transition-colors">
               <div className="p-7 sm:p-9 space-y-5">
                 <div className="text-xs font-medium text-emerald-700 dark:text-emerald-400">
-                  App de Jogos de Lógica · Pagamentos via Pix
+                  Jogos Casuais · Desafios e Comunidade
                 </div>
 
                 <h1 className="text-3xl sm:text-4xl font-display font-extrabold text-slate-900 dark:text-zinc-50 tracking-tight text-balance">
-                  Jogue desafios inteligentes, cumpra sua sequência diária e saque via Pix.
+                  Jogue desafios, acompanhe seu progresso e conheça os recursos do Earn Easy.
                 </h1>
 
                 <p className="text-sm sm:text-base text-slate-600 dark:text-zinc-400 leading-relaxed max-w-xl">
@@ -413,7 +413,7 @@ export const AuthGateScreen: React.FC<AuthGateScreenProps> = ({
                     <Gamepad2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                     <div className="text-xs font-bold text-slate-900 dark:text-zinc-100">18 Jogos Disponíveis</div>
                     <div className="text-[11px] text-slate-500 dark:text-zinc-400">
-                      Double 3.0, Mines e desafios solo com prêmios
+                      Desafios de lógica, estratégia, cartas e reflexo
                     </div>
                   </div>
                   <div className="bg-slate-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 rounded-xl p-3.5 space-y-1">
