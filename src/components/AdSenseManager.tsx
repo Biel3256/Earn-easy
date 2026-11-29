@@ -8,7 +8,6 @@ import {
 import { AdSenseSettings } from '../types/earneasy';
 import { AdBannerSlot } from './AdBannerSlot';
 import { AdConsentBanner } from './AdConsentBanner';
-import { AdInterstitialManager } from './AdInterstitialManager';
 
 interface AdSenseManagerProps {
   placement?: AdSlotPlacement;
@@ -22,7 +21,7 @@ interface AdSenseManagerProps {
  * Gerenciador de AdSense:
  * - Integra variáveis VITE_ADSENSE_CLIENT_ID / VITE_ADSENSE_DEFAULT_SLOT e configuração do Painel Admin (Firestore)
  * - Aguarda consentimento explícito em cookies antes de carregar scripts/tags
- * - Orquestra banners, consentimento e anúncios intersticiais pós-rodada respeitando as diretrizes da plataforma
+ * - Orquestra banners e consentimento explícito respeitando as diretrizes da plataforma
  */
 export const AdSenseManager: React.FC<AdSenseManagerProps> = ({
   placement = 'games_hub_footer',
@@ -82,7 +81,6 @@ export const AdSenseManager: React.FC<AdSenseManagerProps> = ({
         !layoutContext?.isMaintenance &&
         !layoutContext?.isAuthGate && (
           <>
-            <AdInterstitialManager layoutContext={layoutContext} />
             <AdConsentBanner onOpenSettings={onOpenSettings} />
           </>
         )}
