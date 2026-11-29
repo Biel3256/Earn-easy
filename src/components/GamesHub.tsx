@@ -7,7 +7,6 @@ import {
   Coins,
   Copy,
   Dices,
-  Flame,
   Gamepad2,
   Inbox,
   Layers,
@@ -50,9 +49,6 @@ const BlockBritzGame = lazy(() =>
 const Connect4SoloGame = lazy(() =>
   import('./games/Connect4SoloGame').then((m) => ({ default: m.Connect4SoloGame }))
 );
-const DoubleGame = lazy(() =>
-  import('./games/DoubleGame').then((m) => ({ default: m.DoubleGame }))
-);
 const DominoSoloGame = lazy(() =>
   import('./games/DominoSoloGame').then((m) => ({ default: m.DominoSoloGame }))
 );
@@ -73,9 +69,6 @@ const MathSprintGame = lazy(() =>
 );
 const MemoryMatchGame = lazy(() =>
   import('./games/MemoryMatchGame').then((m) => ({ default: m.MemoryMatchGame }))
-);
-const MinesGame = lazy(() =>
-  import('./games/MinesGame').then((m) => ({ default: m.MinesGame }))
 );
 const QuickReflexGame = lazy(() =>
   import('./games/QuickReflexGame').then((m) => ({ default: m.QuickReflexGame }))
@@ -98,7 +91,6 @@ const WordSearchGame = lazy(() =>
 
 type FilterGroupId =
   | 'all'
-  | 'cassino'
   | 'raciocinio'
   | 'reflexo'
   | 'cartas'
@@ -120,7 +112,6 @@ const FILTER_TABS: Array<{
   Icon: React.FC<{ className?: string }>;
 }> = [
   { id: 'all', label: 'Todos', Icon: Sparkles },
-  { id: 'cassino', label: 'Cassino', Icon: Flame },
   { id: 'raciocinio', label: 'Raciocínio', Icon: Brain },
   { id: 'reflexo', label: 'Reflexo', Icon: Zap },
   { id: 'cartas', label: 'Cartas', Icon: Layers },
@@ -129,22 +120,6 @@ const FILTER_TABS: Array<{
 ];
 
 const GAME_CATALOG: GameCatalogItem[] = [
-  {
-    id: 'double_casino',
-    title: GAME_LABELS.double_casino,
-    subtitle: 'Roleta Double 3.0 com Vermelho (2x), Preto (2x), Branco (14x), Modo Turbo, Rebet e Auto inteligente.',
-    rewardRange: 'Até 14x',
-    avgTime: 'Instantâneo',
-    groups: ['cassino', 'estrategia'],
-  },
-  {
-    id: 'mines_casino',
-    title: GAME_LABELS.mines_casino,
-    subtitle: 'Campo minado 5×5 com 1 a 24 bombas, diamantes progressivos e saque (Cashout) ao vivo.',
-    rewardRange: 'Até 1.000x',
-    avgTime: 'Ao vivo',
-    groups: ['cassino', 'estrategia'],
-  },
   {
     id: 'tic_tac_toe',
     title: GAME_LABELS.tic_tac_toe,
@@ -307,7 +282,6 @@ export const GamesHub: React.FC<GamesHubProps> = React.memo(({
     userAccount,
     isAdmin,
     mySessions,
-    myCasinoSessions,
     myInvitedReferrals,
     publicPromoEvents,
     myPromoRedemptions,
@@ -344,7 +318,7 @@ export const GamesHub: React.FC<GamesHubProps> = React.memo(({
   }, []);
 
   const phaseByCategory = useMemo(() => {
-    const map: Record<GameCategory, number> = {
+    const map: Partial<Record<GameCategory, number>> = {
       tic_tac_toe: 1,
       word_search: 1,
       dot_link: 1,
@@ -361,20 +335,14 @@ export const GamesHub: React.FC<GamesHubProps> = React.memo(({
       quiz_solo: 1,
       rps_solo: 1,
       guess_number_solo: 1,
-      double_casino: 1,
-      mines_casino: 1,
     };
     mySessions.forEach((s) => {
       if (s.verificationStatus === 'verified' && map[s.gameCategory] !== undefined) {
         map[s.gameCategory] += 1;
       }
     });
-    myCasinoSessions.forEach((cs) => {
-      if (cs.gameType === 'double') map.double_casino += 1;
-      if (cs.gameType === 'mines') map.mines_casino += 1;
-    });
     return map;
-  }, [mySessions, myCasinoSessions]);
+  }, [mySessions]);
 
   const filteredGames = useMemo(() => {
     const term = searchQuery.trim().toLowerCase();
@@ -582,12 +550,6 @@ export const GamesHub: React.FC<GamesHubProps> = React.memo(({
               onExit={() => setActiveGame(null)}
             />
           )}
-          {activeGame === 'double_casino' && (
-            <DoubleGame onExit={() => setActiveGame(null)} />
-          )}
-          {activeGame === 'mines_casino' && (
-            <MinesGame onExit={() => setActiveGame(null)} />
-          )}
         </div>
       </Suspense>
     );
@@ -625,7 +587,7 @@ export const GamesHub: React.FC<GamesHubProps> = React.memo(({
             </h1>
 
             <p className="text-xs sm:text-sm text-zinc-200/90 leading-relaxed max-w-md">
-              18 jogos: Double 3.0, Mines, 16 desafios solo, arenas multiplayer com amigos e saque direto via Pix!
+              16 jogos casuais de habilidade, desafios individuais e partidas multiplayer com amigos.
             </p>
           </div>
 
