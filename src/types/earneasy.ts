@@ -464,8 +464,8 @@ export const DEFAULT_ADSENSE_SETTINGS: AdSenseSettings = {
   invitesSlotId: '',
   rewardedProvider: 'none',
   rewardedAdUnitPath: '',
-  rewardedPointsPerWatch: 30,
-  rewardedDailyLimit: 8,
+  rewardedPointsPerWatch: 0,
+  rewardedDailyLimit: 0,
   updatedBy: 'system',
   updatedAt: null,
 };
