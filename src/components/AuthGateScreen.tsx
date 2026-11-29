@@ -510,6 +510,7 @@ export const AuthGateScreen: React.FC<AuthGateScreenProps> = ({
           </div>
         )}
         <nav aria-label="Informações legais" className="relative z-10 w-full mt-2 pb-2 px-4 flex flex-wrap justify-center items-center gap-x-5 gap-y-2 text-xs text-slate-600 dark:text-zinc-300">
+          <a href="/jogos.html" className="underline hover:text-emerald-600">Conheça os jogos</a>
           <a href="/sobre.html" className="underline hover:text-emerald-600">Sobre o Earn Easy</a>
           <a href="/privacidade.html" className="underline hover:text-emerald-600">Política de Privacidade</a>
           <a href="/termos.html" className="underline hover:text-emerald-600">Termos de Uso</a>
