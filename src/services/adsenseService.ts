@@ -334,15 +334,12 @@ class AdSenseService {
     return this.isValidSlotId(raw) ? raw : null;
   }
 
+  /**
+   * Rewarded ads are intentionally disabled while platform points can be
+   * converted to money or withdrawn through Pix. Do not re-enable until the
+   * reward is changed to a non-cash, non-transferable benefit and reviewed.
+   */
   public isRewardedEnabled(): boolean {
-    if (!this.isEnabled()) return false;
-    const effective = this.getEffectiveSettings();
-    if (effective.rewardedProvider === 'gam_gpt') {
-      return this.isValidGamUnitPath(effective.rewardedAdUnitPath);
-    }
-    if (effective.rewardedProvider === 'adsense_h5') {
-      return this.getClientId() !== null;
-    }
     return false;
   }
 
@@ -738,7 +735,13 @@ class AdSenseService {
     }
   }
 
-  public async showRewardedAd(context: AdLayoutContext = {}): Promise<RewardedAdPlayResult> {
+  public async showRewardedAd(_context: AdLayoutContext = {}): Promise<RewardedAdPlayResult> {
+    return {
+      completed: false,
+      reason: 'unconfigured',
+      message: 'Anúncios premiados estão desativados. Pontos do Earn Easy podem ser convertidos em dinheiro via Pix.',
+    };
+
     if (this.rewardedAdInFlight) {
       return {
         completed: false,
@@ -1006,9 +1009,10 @@ class AdSenseService {
   }
 
   public canTriggerInterstitial(
-    context: AdLayoutContext = {},
-    cooldownMs = this.defaultInterstitialCooldownMs
+    _context: AdLayoutContext = {},
+    _cooldownMs = this.defaultInterstitialCooldownMs
   ): boolean {
+    return false;
     if (!this.isEnabled()) return false;
     if (!this.hasConsent()) return false;
     if (!this.getClientId()) return false;
@@ -1018,8 +1022,9 @@ class AdSenseService {
   }
 
   public async tryShowH5NextInterstitial(
-    context: AdLayoutContext = {}
+    _context: AdLayoutContext = {}
   ): Promise<InterstitialShowResult> {
+    return 'blocked';
     if (!this.hasConsent() || !this.isEnabled() || !this.getClientId()) {
       return 'blocked';
     }
