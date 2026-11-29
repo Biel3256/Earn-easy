@@ -411,7 +411,7 @@ export const AuthGateScreen: React.FC<AuthGateScreenProps> = ({
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
                   <div className="bg-slate-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 rounded-xl p-3.5 space-y-1">
                     <Gamepad2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-                    <div className="text-xs font-bold text-slate-900 dark:text-zinc-100">18 Jogos Verificados</div>
+                    <div className="text-xs font-bold text-slate-900 dark:text-zinc-100">18 Jogos Disponíveis</div>
                     <div className="text-[11px] text-slate-500 dark:text-zinc-400">
                       Double 3.0, Mines e desafios solo com prêmios
                     </div>
@@ -420,14 +420,14 @@ export const AuthGateScreen: React.FC<AuthGateScreenProps> = ({
                     <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                     <div className="text-xs font-bold text-slate-900 dark:text-zinc-100">Check-in & 30 Dias</div>
                     <div className="text-[11px] text-slate-500 dark:text-zinc-400">
-                      1.200 pts/semana e R$ 10,00 aos 30 dias seguidos
+                      Pontos por check-in e bônus de sequência conforme as regras
                     </div>
                   </div>
                   <div className="bg-slate-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 rounded-xl p-3.5 space-y-1">
                     <Landmark className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-                    <div className="text-xs font-bold text-slate-900 dark:text-zinc-100">1º Saque R$ 0,10</div>
+                    <div className="text-xs font-bold text-slate-900 dark:text-zinc-100">Carteira e Saque Pix</div>
                     <div className="text-[11px] text-slate-500 dark:text-zinc-400">
-                      1.000 pts = R$ 0,10 direto no Pix
+                      Consulte a conversão e os limites vigentes na carteira
                     </div>
                   </div>
                 </div>
@@ -502,7 +502,7 @@ export const AuthGateScreen: React.FC<AuthGateScreenProps> = ({
                 <div className="flex items-center justify-between">
                   <span>Moderação de usuário</span>
                   <span className="font-semibold text-slate-800 dark:text-zinc-200">
-                    Sem palavrões (ban imediato)
+                    Respeito às regras da comunidade
                   </span>
                 </div>
               </div>
